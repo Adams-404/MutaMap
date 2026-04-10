@@ -120,4 +120,3 @@ MIT License — free to use, modify, and distribute.
 
 ---
 
-<p align="center">Built with R 🧬 by <a href="https://github.com/Adams-404">Adams-404</a></p>
