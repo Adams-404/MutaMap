@@ -1,0 +1,143 @@
+/* MutaMap — custom dark theme */
+
+:root {
+  --accent:   #00f5a0;
+  --bg:       #0f1117;
+  --card-bg:  #1a1d27;
+  --border:   #2a2d3a;
+  --text:     #e2e8f0;
+  --muted:    #8892a4;
+}
+
+body, .wrapper, .main-sidebar, .skin-blue .main-header .navbar {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+.skin-blue .main-header .logo,
+.skin-blue .main-header .logo:hover {
+  background-color: #12151f !important;
+  color: var(--accent) !important;
+  font-family: 'Courier New', monospace;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.skin-blue .main-header .navbar { background-color: #12151f !important; }
+
+/* ── Sidebar ──────────────────────────────────────────────────────────────── */
+.skin-blue .main-sidebar { background-color: #12151f !important; }
+.skin-blue .sidebar-menu > li > a { color: var(--muted) !important; }
+.skin-blue .sidebar-menu > li.active > a,
+.skin-blue .sidebar-menu > li > a:hover {
+  color: var(--accent) !important;
+  border-left: 3px solid var(--accent);
+}
+
+/* ── Cards / Boxes ────────────────────────────────────────────────────────── */
+.box {
+  background-color: var(--card-bg) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 0 12px rgba(0,245,160,0.05) !important;
+}
+.box-header { border-bottom: 1px solid var(--border) !important; }
+.box-title   { color: var(--accent) !important; font-weight: 600; }
+
+/* ── Inputs ───────────────────────────────────────────────────────────────── */
+.form-control, textarea.form-control {
+  background-color: #0d0f18 !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  border-radius: 6px !important;
+}
+.form-control:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(0,245,160,0.2) !important;
+}
+
+/* Slider accent */
+.irs-bar, .irs-bar-edge { background: var(--accent) !important; border-color: var(--accent) !important; }
+.irs-single { background: var(--accent) !important; color: #000 !important; }
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+.btn-primary, .btn-success {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #000 !important;
+  font-weight: 600;
+  border-radius: 6px !important;
+  transition: opacity 0.2s;
+}
+.btn-primary:hover, .btn-success:hover { opacity: 0.85; }
+.btn-default {
+  background-color: transparent !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  border-radius: 6px !important;
+}
+.btn-default:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+
+/* ── Sequence viewer ──────────────────────────────────────────────────────── */
+#seq_viewer {
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  background-color: #0d0f18;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  overflow-x: auto;
+  white-space: pre;
+  line-height: 1.8;
+}
+
+/* ── Stats numbers ────────────────────────────────────────────────────────── */
+.stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: 'Courier New', monospace;
+}
+.stat-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.stat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+/* ── Progress bar ─────────────────────────────────────────────────────────── */
+.progress { background-color: #0d0f18 !important; border-radius: 10px; }
+.progress-bar { background-color: var(--accent) !important; }
+
+/* ── Tagline ──────────────────────────────────────────────────────────────── */
+.tagline {
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: -4px;
+}
+
+/* ── Spinner override ─────────────────────────────────────────────────────── */
+.shiny-spinner-output-container .load-container .loader {
+  border-top-color: var(--accent) !important;
+}
+
+/* ── Labels ───────────────────────────────────────────────────────────────── */
+label { color: var(--muted) !important; font-size: 0.85rem; }
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
