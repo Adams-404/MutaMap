@@ -23,42 +23,58 @@ MutaMap is a DNA Sequence Mutation Analyzer built entirely in **R + Shiny**. Pas
 ```
 MutaMap/
 ├── app.R              # Shiny UI + Server
+├── setup.sh           # Automated setup script (Linux/Fedora)
+├── rlib/              # Local R package library (generated)
 ├── mutation_engine.R  # Simulation logic (validate, mutate, classify, aggregate)
-├── codon_table.R      # Full 64-codon standard genetic code as named R vector
+├── codon_table.R      # Full 64-codon standard genetic code
 └── www/
-    └── custom.css     # Dark theme styles
+    └── custom.css     # Premium dark theme styles
 ```
 
 ---
 
 ## 🚀 Getting Started
 
-### 1. Install dependencies
+MutaMap includes an automated setup script for Linux (specifically optimized for Fedora/RHEL) that handles both system-level libraries (`libcurl`, `openssl`, etc.) and R package dependencies.
 
-```r
-install.packages(c(
-  "shiny",
-  "shinydashboard",
-  "shinycssloaders",
-  "shinyFeedback",
-  "ggplot2",
-  "plotly",
-  "dplyr"
-))
-```
+### 1. Automated Setup (Linux)
 
-### 2. Clone the repo
+Run the setup script to install system dependencies (requires `sudo`) and R packages into a project-local folder:
 
 ```bash
-git clone https://github.com/Adams-404/MutaMap.git
-cd MutaMap
+chmod +x setup.sh
+./setup.sh
 ```
 
-### 3. Run the app
+### 2. Run the Application
 
-```r
-shiny::runApp(".")
+Start the server using the local library:
+
+```bash
+R -e ".libPaths('rlib'); shiny::runApp(port=8080, host='0.0.0.0')"
 ```
+
+The app will be available at **[http://localhost:8080](http://localhost:8080)**.
+
+---
+
+## ⚙️ Manual Setup (macOS / Windows / Other)
+
+1. **Install R Packages**:
+   ```r
+   install.packages(c("shiny", "shinydashboard", "shinycssloaders", "shinyFeedback", "ggplot2", "plotly", "dplyr"))
+   ```
+2. **Launch**:
+   ```r
+   shiny::runApp(".")
+   ```
+
+---
+
+## ⚠️ Compatibility Notes
+
+- **R Version 4.5.3+**: This app includes a specific fix for newer R versions where assigning values to empty data frames (0-row mutations) in simulation loops previously caused crashes.
+- **System Headers**: On Linux, ensure `libcurl-devel`, `openssl-devel`, and `libuv-devel` are installed if compiling from source.
 
 ---
 

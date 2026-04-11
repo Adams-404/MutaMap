@@ -1,0 +1,19 @@
+# 📦 Local R Library
+rlib/
+
+# 🔍 R Metadata and History
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# 📊 User Reports/Data Exports
+mutamap_report_*.csv
+
+# 🖥️ OS Specific
+.DS_Store
+Thumbs.db
+
+# 🧪 Temporary files
+*.tmp
+*.log

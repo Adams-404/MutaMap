@@ -81,7 +81,11 @@ run_simulation <- function(sequence_str, mutation_rate, n_runs = 50) {
 
   all_runs <- lapply(seq_len(n_runs), function(i) {
     df      <- run_single_simulation(seq_vec, mutation_rate)
-    df$run  <- i
+    if (nrow(df) > 0) {
+      df$run <- i
+    } else {
+      df$run <- integer(0)
+    }
     df
   })
 
